@@ -1,0 +1,68 @@
+### --- Python --- ###
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+### --- Virtual Environments --- ###
+venv/
+env/
+ENV/
+.venv/
+.env/
+bin/
+include/
+lib/
+
+### --- Environment & Secrets (SANGAT PENTING) --- ###
+.env
+.env.*
+!.env.example
+secrets.yaml
+*.pem
+*.key
+*.cert
+
+### --- Docker & Kubernetes --- ###
+.docker/
+*.log
+kubeconfig
+.kube/
+
+### --- IDEs & Editors --- ###
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+### --- OS Files --- ###
+.DS_Store
+.DS_Store?
+._*
+Thumbe.db
+desktop.ini
+
+### --- Project Specific --- ###
+postgre_data/
+pgbackups/
+node_modules/
