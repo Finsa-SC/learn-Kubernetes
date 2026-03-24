@@ -1,11 +1,27 @@
-FROM python:10.3-slim
+## Builder
+
+FROM python:3.10-slim AS builder
 
 WORKDIR /app
 
-COPY requirements.txt .
-RUN apt-get update
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir uv
+
+COPY pyproject.toml uv.lock ./
+
+RUN uv sync --no-dev
+
+## Image
+
+FROM python:3.10-slim
+
+WORKDIR /app
+
+COPY --from=builder /root/.venv .venv
+
+ENV PATH="/app/.venv/bin:$PATH"
 
 COPY . .
 
-CMD ["uvicorn", "main:app", "--host", "--host", "0.0.0.0", "--port", "9001", "--reload"]
+EXPOSE 9002
+
+CMD ["uv", "run", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "9002", "--reload"]
